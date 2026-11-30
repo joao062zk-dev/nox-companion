@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10131c">
+  <meta name="description" content="Nox é seu pequeno companheiro digital: conversa e executa ações permitidas pelo navegador.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="nox.svg" type="image/svg+xml">
+  <title>Nox — seu companheiro digital</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0c0f17;--panel:#151a27;--panel2:#1b2232;--line:#293247;--text:#edf1f8;--muted:#929db2;--accent:#a78bfa;--accent2:#72d8c5;--danger:#ff8b9a;--shadow:0 18px 55px #0005}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#322b55 0,transparent 36%),radial-gradient(ellipse at 0 45%,#142e38 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100svh}
+    button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{width:min(100%,760px);min-height:100svh;margin:auto;padding:env(safe-area-inset-top) 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+    header{display:flex;align-items:center;justify-content:space-between;padding:16px 2px 18px}.brand{display:flex;align-items:center;gap:12px}.brand img{width:43px;height:43px;filter:drop-shadow(0 5px 15px #9b86ff55)}.brand-name{font-weight:800;letter-spacing:.2px;font-size:17px}.brand-sub{font-size:11px;color:var(--muted);margin-top:1px}.online{display:flex;align-items:center;gap:7px;color:#a8e9d7;font-size:11px;background:#17352f99;border:1px solid #285348;padding:7px 10px;border-radius:99px}.dot{width:7px;height:7px;background:#69dfb7;border-radius:50%;box-shadow:0 0 10px #69dfb7}
+    .hero{border:1px solid #383653;background:linear-gradient(135deg,#211e35dd,#15242cdd);border-radius:25px;padding:18px;display:grid;grid-template-columns:116px 1fr;gap:17px;align-items:center;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#a78bfa10;right:-80px;top:-100px}.avatar-wrap{display:grid;place-items:center}.avatar{width:108px;height:108px;object-fit:contain;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 12px 18px #0007)}@keyframes float{50%{transform:translateY(-5px)}}.eyebrow{color:var(--accent2);font-size:10px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}.hero h1{font-size:23px;line-height:1.12;margin:5px 0 7px;letter-spacing:-.6px}.hero p{margin:0;color:#b9c2d3;font-size:13px;max-width:420px}.mood{display:inline-flex;align-items:center;gap:6px;margin-top:11px;color:#d7d0ff;background:#a78bfa16;border:1px solid #8170c744;border-radius:99px;padding:5px 9px;font-size:10px}
+    .quick{display:flex;gap:8px;overflow:auto;padding:14px 0 4px;scrollbar-width:none}.quick::-webkit-scrollbar{display:none}.chip{white-space:nowrap;background:#151a27;border:1px solid var(--line);border-radius:99px;padding:9px 12px;font-size:12px;color:#d5dbea}.chip:active,.nav button:active,.send:active{transform:scale(.97)}
+    .workspace{margin-top:12px;background:#111622eF;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex:1;min-height:430px;flex-direction:column;box-shadow:var(--shadow)}.nav{display:flex;gap:4px;padding:8px;border-bottom:1px solid var(--line);background:#171d2a}.nav button{flex:1;border:0;background:transparent;color:var(--muted);padding:10px 8px;border-radius:12px;font-size:12px;font-weight:650}.nav button.active{background:#2a2e43;color:#fff}.panel{display:none;flex:1;min-height:0}.panel.active{display:flex;flex-direction:column}.messages{padding:16px;display:flex;flex-direction:column;gap:12px;overflow:auto;flex:1;min-height:260px}.msg{display:flex;gap:9px;align-items:flex-end;max-width:90%}.msg.user{align-self:flex-end;flex-direction:row-reverse}.mini-avatar{width:27px;height:27px;flex:0 0 27px;border-radius:10px;background:#28233e;display:grid;place-items:center;font-size:15px}.bubble{padding:10px 12px;border-radius:15px;background:#1d2635;border:1px solid #2c384e;color:#e3e9f3;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.user .bubble{background:#373052;border-color:#594a7a;border-bottom-right-radius:5px}.bot .bubble{border-bottom-left-radius:5px}.time{color:#78849a;font-size:9px;margin:4px 3px 0}.composer{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#151b28}.composer input{min-width:0;flex:1;border-radius:13px;border:1px solid #303b50;background:#0e1420;color:var(--text);padding:12px 13px;outline:none;font-size:13px}.composer input:focus{border-color:#8c79d5;box-shadow:0 0 0 3px #a78bfa16}.send,.mic{border:0;border-radius:13px;background:var(--accent);color:#171326;font-weight:800;padding:0 15px}.mic{background:#273348;color:#d8e0f0;padding:0 12px}.send:disabled{opacity:.45}
+    .notes-panel{padding:16px;gap:12px}.section-title{font-size:15px;font-weight:750;margin:0}.section-desc{font-size:11px;color:var(--muted);margin:3px 0 0}.note-form{display:flex;gap:8px}.note-form input{flex:1;min-width:0;background:#0e1420;border:1px solid #303b50;border-radius:12px;padding:11px;color:var(--text);outline:none;font-size:12px}.note-form button,.soft-btn{border:1px solid #5e528a;background:#2a2440;color:#e2d9ff;padding:0 13px;border-radius:12px;font-size:12px;font-weight:700}.note-list{display:flex;flex-direction:column;gap:8px;overflow:auto}.note{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;background:#1a2230;border:1px solid #2c374b;border-radius:13px}.note p{margin:0;flex:1;min-width:0;font-size:12px;overflow-wrap:anywhere}.note small{display:block;color:var(--muted);font-size:9px;margin-top:5px}.delete-note{border:0;background:transparent;color:#a5aec0;padding:2px 4px;font-size:16px}.empty{color:var(--muted);font-size:12px;padding:18px;text-align:center;border:1px dashed #354157;border-radius:13px}
+    .tools-panel{padding:16px;gap:12px}.tool-card{background:#1a2230;border:1px solid #2c374b;border-radius:15px;padding:13px}.tool-card strong{font-size:12px}.tool-card p{font-size:11px;color:var(--muted);margin:4px 0 0}.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tool-action{background:#222b3c;border:1px solid #354158;padding:12px;border-radius:13px;text-align:left}.tool-action b{display:block;font-size:12px}.tool-action span{font-size:10px;color:var(--muted)}.warning{border-left:3px solid #d2a96e;padding:9px 11px;background:#2a241b;border-radius:0 10px 10px 0;font-size:11px;color:#e5d2ae}
+    .footer{color:#758197;text-align:center;font-size:10px;padding:12px 8px 0}.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#e8e4f8;color:#211c34;border-radius:99px;padding:10px 15px;font-size:12px;font-weight:700;box-shadow:var(--shadow);transition:.22s;z-index:5;max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.timer{font-variant-numeric:tabular-nums;color:var(--accent2);font-weight:800}
+    @media(max-width:420px){.app{padding-left:11px;padding-right:11px}.hero{grid-template-columns:88px 1fr;padding:14px;gap:12px}.avatar{width:84px;height:84px}.hero h1{font-size:20px}.hero p{font-size:12px}.online{font-size:10px}.tool-grid{grid-template-columns:1fr 1fr}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><img src="nox.svg" alt=""><div><div class="brand-name">NOX <span style="color:var(--accent)">/</span> COMPANION</div><div class="brand-sub">seu pequeno ajudante digital</div></div></div>
+    <div class="online"><i class="dot"></i> pronto para agir</div>
+  </header>
+  <section class="hero">
+    <div class="avatar-wrap"><img class="avatar" src="nox.svg" alt="Personagem Nox"></div>
+    <div><div class="eyebrow">conexão estabelecida</div><h1>Oi. Eu sou o Nox.</h1><p>Posso conversar com você e fazer algumas coisas no seu celular usando os recursos do navegador.</p><div class="mood">✦ <span id="moodText">curioso e disponível</span></div></div>
+  </section>
+  <div class="quick" aria-label="Ações rápidas">
+    <button class="chip" data-command="Abra o YouTube">▶ Abrir YouTube</button>
+    <button class="chip" data-command="Vibra">▧ Vibrar</button>
+    <button class="chip" data-command="Que horas são?">◷ Que horas são?</button>
+    <button class="chip" data-command="Fale: Olá! Estou aqui com você.">♫ Falar comigo</button>
+  </div>
+  <main class="workspace">
+    <nav class="nav" aria-label="Navegação principal">
+      <button class="active" data-tab="chat">Conversa</button><button data-tab="notes">Minhas notas</button><button data-tab="tools">O que posso fazer</button>
+    </nav>
+    <section class="panel active" id="chat">
+      <div class="messages" id="messages" aria-live="polite">
+        <div class="msg bot"><div class="mini-avatar">✦</div><div><div class="bubble">E aí! 😎 Me manda uma tarefa. Experimente: <b>"abre o YouTube"</b>, <b>"anota comprar caderno"</b> ou <b>"vibra"</b>.</div><div class="time">AGORA</div></div></div>
+      </div>
+      <form class="composer" id="chatForm"><button class="mic" id="micBtn" type="button" aria-label="Falar por voz" title="Falar por voz">🎙</button><input id="commandInput" autocomplete="off" placeholder="Manda uma tarefa pro Nox..." aria-label="Mensagem para Nox"><button class="send" type="submit">Enviar</button></form>
+    </section>
+    <section class="panel notes-panel" id="notes">
+      <div><h2 class="section-title">Minhas notas</h2><p class="section-desc">O que você salvar fica neste navegador, neste aparelho.</p></div>
+      <form class="note-form" id="noteForm"><input id="noteInput" placeholder="Escreva uma nota..." maxlength="300" aria-label="Nova nota"><button type="submit">Salvar</button></form>
+      <div class="note-list" id="noteList"></div>
+    </section>
+    <section class="panel tools-panel" id="tools">
+      <div><h2 class="section-title">Meu alcance</h2><p class="section-desc">Ações que consigo executar nesta versão.</p></div>
+      <div class="tool-grid">
+        <button class="tool-action" data-command="Abra o Google"><b>🌐 Abrir sites</b><span>Google, YouTube e outros</span></button>
+        <button class="tool-action" data-command="Vibra"><b>📳 Vibrar</b><span>Quando o navegador permitir</span></button>
+        <button class="tool-action" data-command="Fale: Teste de áudio do Nox."><b>🔊 Falar</b><span>Voz sintetizada do aparelho</span></button>
+        <button class="tool-action" data-command="Que horas são?"><b>🕒 Ver horário</b><span>Hora local do dispositivo</span></button>
+        <button class="tool-action" data-command="Copie: O Nox está online!"><b>📋 Copiar texto</b><span>Para a área de transferência</span></button>
+        <button class="tool-action" data-command="Compartilhe: Oi! Estou testando o Nox."><b>↗ Compartilhar</b><span>Abre o menu de compartilhamento</span></button>
+      </div>
+      <div class="tool-card"><strong>⏱ Temporizador</strong><p>Digite no chat, por exemplo: <b>timer 5 minutos</b>. Mantenha a página aberta para acompanhar a contagem.</p></div>
+      <div class="warning">Importante: não tenho acesso livre ao Android, aos seus arquivos, câmera, mensagens ou a outros aplicativos. Cada recurso depende das permissões e do suporte do navegador.</div>
+    </section>
+  </main>
+  <div class="footer">Nox v1.0 · suas notas ficam armazenadas localmente no navegador</div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const messages = $('#messages'), input = $('#commandInput'), toastEl = $('#toast');
+  let toastTimer, activeTimer = null, timerEnd = 0, timerInterval = null;
+  const STORAGE_KEY = 'nox_notes_v1';
+  const safeText = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function toast(text){ toastEl.textContent=text; toastEl.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>toastEl.classList.remove('show'),2400); }
+  function addMessage(text, who='bot'){
+    const wrap=document.createElement('div'); wrap.className=`msg ${who}`;
+    const avatar=document.createElement('div'); avatar.className='mini-avatar'; avatar.textContent=who==='bot'?'✦':'●';
+    const inner=document.createElement('div'); const bubble=document.createElement('div'); bubble.className='bubble'; bubble.textContent=text;
+    const time=document.createElement('div'); time.className='time'; time.textContent=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    inner.append(bubble,time); wrap.append(avatar,inner); messages.append(wrap); messages.scrollTop=messages.scrollHeight;
+  }
+  function getNotes(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]')}catch{return []}}
+  function saveNotes(notes){localStorage.setItem(STORAGE_KEY,JSON.stringify(notes)); renderNotes()}
+  function addNote(text){const notes=getNotes();notes.unshift({id:Date.now()+Math.random(),text,created:new Date().toISOString()});saveNotes(notes)}
+  function renderNotes(){const list=$('#noteList');list.replaceChildren();const notes=getNotes();if(!notes.length){const e=document.createElement('div');e.className='empty';e.textContent='Ainda não há notas. Peça ao Nox: “anota minha ideia...”';list.append(e);return}notes.forEach(n=>{const row=document.createElement('div');row.className='note';const p=document.createElement('p');p.textContent=n.text;const small=document.createElement('small');small.textContent=new Date(n.created).toLocaleString('pt-BR');p.append(small);const del=document.createElement('button');del.className='delete-note';del.type='button';del.textContent='×';del.title='Apagar nota';del.addEventListener('click',()=>saveNotes(getNotes().filter(x=>x.id!==n.id)));row.append(p,del);list.append(row)})}
+  function switchTab(tab){document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===tab));}
+  document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+  document.querySelectorAll('[data-command]').forEach(b=>b.addEventListener('click',()=>runCommand(b.dataset.command)));
+  $('#noteForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#noteInput').value.trim();if(!v)return;addNote(v);$('#noteInput').value='';toast('Nota salva!')});
+  function say(text){if(!('speechSynthesis' in window))return false;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='pt-BR';u.rate=1;window.speechSynthesis.speak(u);return true}
+  function openSite(raw){let q=raw.trim().toLowerCase().replace(/[.!?]+$/,'');const sites=[['youtube','https://www.youtube.com'],['google','https://www.google.com'],['instagram','https://www.instagram.com'],['wikipedia','https://pt.wikipedia.org'],['spotify','https://open.spotify.com'],['tiktok','https://www.tiktok.com'],['github','https://github.com'],['chatgpt','https://chatgpt.com']];const match=sites.find(([name])=>q===name||q.includes(name));if(match){window.open(match[1],'_blank','noopener,noreferrer');return match[0]}if(/^https:\/\//i.test(raw.trim())){try{const u=new URL(raw.trim());if(!['https:'].includes(u.protocol))return null;window.open(u.href,'_blank','noopener,noreferrer');return u.hostname}catch{return null}}return null}
+  async function copyText(text){if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return true}return false}
+  async function shareText(text){if(navigator.share){await navigator.share({text});return true}return false}
+  function vibrate(){if(navigator.vibrate){navigator.vibrate([120,60,120]);return true}return false}
+  function startTimer(amount,unit){const factor=unit.startsWith('s')?1000:unit.startsWith('h')?3600000:60000;const ms=Math.max(1000,Math.min(amount*factor,24*3600000));if(timerInterval)clearInterval(timerInterval);timerEnd=Date.now()+ms;activeTimer=ms;addMessage(`⏱ Temporizador iniciado: ${formatDuration(ms)}. Deixe esta página aberta para acompanhar.`);timerInterval=setInterval(()=>{const left=timerEnd-Date.now();if(left<=0){clearInterval(timerInterval);timerInterval=null;activeTimer=null;$('#moodText').textContent='missão concluída!';say('Seu temporizador terminou.');toast('⏰ O temporizador terminou!');addMessage('⏰ Tempo encerrado!');return}$('#moodText').textContent='temporizador: '+formatDuration(left)},500)}
+  function formatDuration(ms){const s=Math.ceil(ms/1000),m=Math.floor(s/60),r=s%60;return m?`${m} min ${String(r).padStart(2,'0')} s`:`${r} s`}
+  function help(){return 'Posso fazer estas coisas:\n• “abre YouTube” ou “abre https://...”\n• “anota [qualquer texto]”\n• “que horas são?”\n• “vibra”\n• “fale: [frase]”\n• “copie: [texto]”\n• “compartilhe: [texto]”\n• “timer 5 minutos”\n\nNão consigo controlar outros aplicativos nem acessar seus arquivos privados.'}
+  async function runCommand(command){const c=command.trim();if(!c)return;addMessage(c,'user');input.value='';const lower=c.toLocaleLowerCase('pt-BR');let response='Não entendi essa tarefa ainda. Digite “ajuda” para ver o que sei fazer.';
+    try{
+      let m;
+      if(/^(ajuda|help|o que você faz|o que vc faz)\??$/i.test(lower)){response=help()}
+      else if((m=lower.match(/^(?:anota(?:r)?|nota|salva(?:r)? nota)\s*[:,-]?\s+(.+)/i))){const value=c.slice(c.toLocaleLowerCase('pt-BR').indexOf(m[1].toLocaleLowerCase('pt-BR')));addNote(value);response='Anotado! Guardei isso nas suas notas. 📝'}
+      else if(/^(mostrar|listar|abrir|ver) (?:minhas )?notas\??$/.test(lower)){switchTab('notes');response='Aqui estão suas notas.'}
+      else if(/^(apagar|limpar) (?:todas as )?notas$/.test(lower)){if(confirm('Apagar todas as notas salvas neste navegador?')){saveNotes([]);response='Pronto, apaguei as notas.'}else response='Tudo bem, mantive suas notas.'}
+      else if(/^(que horas são|horas|qual a hora)\??$/.test(lower)){response='Agora são '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'.'}
+      else if(/^(vibra|vibrar|faz vibrar|me avisa vibrando)$/.test(lower)){response=vibrate()?'Bzzzt! 📳':'Este navegador não liberou a vibração neste aparelho.'}
+      else if((m=c.match(/^(?:fale|fala|diga|diz|leia)\s*[:,-]?\s*(.+)$/i))){const text=m[1];response=say(text)?'Falando em voz alta. 🔊':'A fala não está disponível neste navegador.'}
+      else if((m=c.match(/^(?:copie|copia|copiar)\s*[:,-]?\s*(.+)$/i))){const ok=await copyText(m[1]);response=ok?'Copiei para a área de transferência. 📋':'A cópia precisa de uma página HTTPS e permissão do navegador.'}
+      else if((m=c.match(/^(?:compartilhe|compartilha|compartilhar)\s*[:,-]?\s*(.+)$/i))){const ok=await shareText(m[1]);response=ok?'Abri o menu de compartilhamento.':'O compartilhamento não está disponível neste navegador.'}
+      else if((m=lower.match(/^(?:timer|temporizador|cronômetro)\s+(\d+)\s*(segundos?|seg|s|minutos?|min|m|horas?|h)?$/))){const unit=m[2]||'minutos';startTimer(Number(m[1]),unit);response='Fechado! Vou contar esse tempo para você.'}
+      else if(/^(parar timer|cancela(?:r)? timer|parar temporizador)$/.test(lower)){if(timerInterval){clearInterval(timerInterval);timerInterval=null;activeTimer=null;$('#moodText').textContent='curioso e disponível';response='Temporizador cancelado.'}else response='Não há temporizador ativo.'}
+      else if((m=lower.match(/^(?:abre|abrir|open|vai para|entra no|visita)\s+(.+)$/))){const site=openSite(m[1]);response=site?`Abrindo ${site} em outra aba. 🌐`:'Não reconheci esse site. Tente YouTube, Google, Instagram ou cole um endereço começando com https://.'}
+      else if(/^https:\/\//i.test(c)){const site=openSite(c);response=site?`Abrindo ${site}.`:'Esse endereço não parece válido.'}
+      else if(/^(oi|olá|ola|e aí|eai|bom dia|boa tarde|boa noite)[!. ]*$/.test(lower)){response='Opa! 😄 Qual é a missão de agora?'}
+      else if(/obrigad/.test(lower)){response='Tamo junto! ✦'}
+      else if(/^(timer|temporizador)/.test(lower)){response='Para iniciar, escreva assim: timer 5 minutos.'}
+    }catch(err){response='Não consegui concluir essa ação. O navegador pode ter bloqueado a permissão.';console.error(err)}
+    addMessage(response);$('#moodText').textContent='curioso e disponível';
+  }
+  $('#chatForm').addEventListener('submit',e=>{e.preventDefault();runCommand(input.value)});
+  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SpeechRecognition){const rec=new SpeechRecognition();rec.lang='pt-BR';rec.interimResults=false;rec.maxAlternatives=1;$('#micBtn').addEventListener('click',()=>{try{rec.start();toast('Pode falar...')}catch{toast('O microfone já está ativo.')}});rec.onresult=e=>{input.value=e.results[0][0].transcript;$('#chatForm').requestSubmit()};rec.onerror=()=>toast('Não consegui ouvir. Confira a permissão do microfone.')}else{$('#micBtn').disabled=true;$('#micBtn').title='Reconhecimento de voz indisponível neste navegador';$('#micBtn').style.opacity='.45'}
+  renderNotes();
+  if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+})();
+</script>
+</body>
+</html>
